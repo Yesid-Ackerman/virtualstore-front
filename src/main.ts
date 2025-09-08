@@ -1,10 +1,6 @@
-import { bootstrapApplication } from '@angular/platform-browser';  // bootstrap de Standalone Components
-import { App } from './app/app';                                     // tu componente principal
-import { provideHttpClient } from '@angular/common/http';          // PROVIDER de HttpClient
+import { bootstrapApplication } from '@angular/platform-browser';
+import { appConfig } from './app/app.config';
+import { AppComponent } from './app/App.Component';
 
-
-bootstrapApplication(App, {
-  providers: [
-    provideHttpClient()
-  ]
-}).catch(err => console.error(err));
+bootstrapApplication( AppComponent, appConfig)
+  .catch(err => console.error(err));

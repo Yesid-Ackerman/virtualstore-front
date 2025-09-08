@@ -1,0 +1,8 @@
+<p>dashboard works!</p>
+<h2>Productos</h2>
+    <ul>
+      <li *ngFor="let product of products">{{ product.name }} - {{ product.stock }}</li>
+    </ul>
+
+    <h2>Resumen de ventas</h2>
+    <pre>{{ resumen | json }}</pre>
