@@ -1,0 +1,26 @@
+<div class="flex items-center justify-center min-h-screen bg-gray-100">
+  <div class="w-full max-w-sm p-6 bg-white rounded shadow">
+    <h2 class="mb-4 text-2xl font-bold text-center">Iniciar Sesión</h2>
+
+    <form (ngSubmit)="login()">
+      <div class="mb-4">
+        <label class="block mb-1">Correo</label>
+        <input type="email" [(ngModel)]="credentials.email" name="email"
+               class="w-full px-3 py-2 border rounded" required />
+      </div>
+
+      <div class="mb-4">
+        <label class="block mb-1">Contraseña</label>
+        <input type="password" [(ngModel)]="credentials.password" name="password"
+               class="w-full px-3 py-2 border rounded" required />
+      </div>
+
+      <button type="submit"
+              class="w-full py-2 font-semibold text-white bg-blue-600 rounded hover:bg-blue-700">
+        Entrar
+      </button>
+    </form>
+
+    <p *ngIf="errorMessage" class="mt-2 text-red-600">{{ errorMessage }}</p>
+  </div>
+</div>

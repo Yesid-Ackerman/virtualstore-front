@@ -13,9 +13,9 @@ interface ApiResponse<T> {
   providedIn: 'root'
 })
 export class ApiService {
-  private baseUrl = 'http://127.0.0.1:8000/api';
+  private baseUrl = 'http://localhost:8000/api';
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   get<T>(endpoint: string): Observable<T> {
     return this.http.get<ApiResponse<T>>(`${this.baseUrl}/${endpoint}`)
@@ -23,9 +23,9 @@ export class ApiService {
   }
 
   post<T>(endpoint: string, body: any): Observable<T> {
-    return this.http.post<ApiResponse<T>>(`${this.baseUrl}/${endpoint}`, body)
-      .pipe(map(res => res.data));
+    return this.http.post<T>(`${this.baseUrl}/${endpoint}`, body);
   }
+
 
   put<T>(endpoint: string, body: any): Observable<T> {
     return this.http.put<ApiResponse<T>>(`${this.baseUrl}/${endpoint}`, body)
