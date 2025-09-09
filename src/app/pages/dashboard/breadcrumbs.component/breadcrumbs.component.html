@@ -1,0 +1,7 @@
+<nav class="flex items-center text-gray-400 text-sm space-x-2 p-4 bg-transparent">
+  <ng-container *ngFor="let bc of breadcrumbs; let last = last">
+    <a *ngIf="!last" [routerLink]="bc.url" class="hover:text-cyan-400">{{ bc.label }}</a>
+    <span *ngIf="last" class="text-cyan-400 font-semibold">{{ bc.label }}</span>
+    <span *ngIf="!last">/</span>
+  </ng-container>
+</nav>

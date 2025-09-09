@@ -1,0 +1,78 @@
+<div [class.w-64]="sidebarOpen" [class.w-20]="!sidebarOpen"
+  class="bg-gray-800 shadow-lg transition-all duration-300 flex flex-col h-screen">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between p-4">
+    <span *ngIf="sidebarOpen" class="text-cyan-400 font-bold text-xl">TechStore</span>
+    <button (click)="toggleSidebar()" class="text-gray-400 hover:text-cyan-400">
+      <svg *ngIf="sidebarOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+        viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M6 18L18 12L6 6V18Z" />
+      </svg>
+      <svg *ngIf="!sidebarOpen" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+        viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M18 6L6 12L18 18V6Z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Menu -->
+  <nav class="flex-1 px-2 py-4 space-y-2">
+    <ng-container *ngFor="let item of menuItems">
+
+      <!-- Item con hijos -->
+      <div *ngIf="item.children; else singleItem">
+        <button (click)="toggleExpand(item)"
+          class="flex items-center p-2 w-full rounded hover:bg-gray-700 transition-colors">
+          <!-- Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-400"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              [attr.d]="item.icon" />
+          </svg>
+          <!-- Label -->
+          <span *ngIf="sidebarOpen" class="ml-3 flex-1">{{ item.label }}</span>
+          <svg *ngIf="sidebarOpen" xmlns="http://www.w3.org/2000/svg"
+            [class.rotate-90]="item.expanded"
+            class="h-4 w-4 text-gray-400 transition-transform" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- Submenú -->
+        <div *ngIf="item.expanded && sidebarOpen" class="ml-8 mt-1 space-y-1">
+          <a *ngFor="let child of item.children"
+            [routerLink]="child.route"
+            routerLinkActive="bg-gray-700"
+            class="flex items-center p-2 rounded hover:bg-gray-700 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                [attr.d]="child.icon" />
+            </svg>
+            <span class="ml-2">{{ child.label }}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Item sin hijos -->
+      <ng-template #singleItem>
+        <a [routerLink]="item.route"
+          routerLinkActive="bg-gray-700"
+          class="flex items-center p-2 rounded hover:bg-gray-700 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-400"
+            fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              [attr.d]="item.icon" />
+          </svg>
+          <span *ngIf="sidebarOpen" class="ml-3">{{ item.label }}</span>
+        </a>
+      </ng-template>
+
+    </ng-container>
+  </nav>
+</div>

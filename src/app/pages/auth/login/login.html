@@ -1,26 +1,32 @@
-<div class="flex items-center justify-center min-h-screen bg-gray-100">
-  <div class="w-full max-w-sm p-6 bg-white rounded shadow">
-    <h2 class="mb-4 text-2xl font-bold text-center">Iniciar Sesión</h2>
+<div class="flex items-center justify-center min-h-screen bg-gray-900">
+  <div class="w-full max-w-sm p-8 bg-gray-800 rounded-2xl shadow-lg shadow-cyan-500/50">
+    <h2 class="mb-6 text-3xl font-extrabold text-center text-cyan-400">Iniciar Sesión</h2>
 
     <form (ngSubmit)="login()">
-      <div class="mb-4">
-        <label class="block mb-1">Correo</label>
+      <div class="mb-5">
+        <label class="block mb-2 text-sm font-medium text-gray-300">Correo</label>
         <input type="email" [(ngModel)]="credentials.email" name="email"
-               class="w-full px-3 py-2 border rounded" required />
+               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+               placeholder="ejemplo@correo.com" required />
       </div>
 
-      <div class="mb-4">
-        <label class="block mb-1">Contraseña</label>
+      <div class="mb-5">
+        <label class="block mb-2 text-sm font-medium text-gray-300">Contraseña</label>
         <input type="password" [(ngModel)]="credentials.password" name="password"
-               class="w-full px-3 py-2 border rounded" required />
+               class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg text-gray-200 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+               placeholder="********" required />
       </div>
 
       <button type="submit"
-              class="w-full py-2 font-semibold text-white bg-blue-600 rounded hover:bg-blue-700">
+              class="w-full py-3 font-semibold text-gray-900 bg-cyan-400 rounded-lg hover:bg-cyan-500 transition-colors duration-300">
         Entrar
       </button>
     </form>
 
-    <p *ngIf="errorMessage" class="mt-2 text-red-600">{{ errorMessage }}</p>
+    <p *ngIf="errorMessage" class="mt-4 text-center text-red-500 font-medium">{{ errorMessage }}</p>
+
+    <div class="mt-6 text-center">
+      <a href="#" class="text-sm text-gray-400 hover:text-cyan-400 transition-colors">¿Olvidaste tu contraseña?</a>
+    </div>
   </div>
 </div>

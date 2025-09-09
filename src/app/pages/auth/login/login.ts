@@ -34,7 +34,7 @@ export class Login {
 
         if (token) {
           localStorage.setItem('token', token);
-          this.router.navigate(['Dashboard']);
+          this.router.navigate(['dashboard']);
         } else {
           this.errorMessage = 'No se recibió token desde el backend';
         }
