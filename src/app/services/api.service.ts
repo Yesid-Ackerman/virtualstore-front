@@ -6,7 +6,7 @@ import { map } from 'rxjs/operators';
 interface ApiResponse<T> {
   success?: boolean;
   message?: string;
-  data?: T;
+  data: T;
 }
 
 @Injectable({
@@ -17,21 +17,20 @@ export class ApiService {
 
   constructor(private http: HttpClient) {}
 
+  // 👇 genera headers con el token
   private getAuthHeaders(): HttpHeaders {
     const token = localStorage.getItem('token');
     return new HttpHeaders({
-      Authorization: `Bearer ${token}`
+      Authorization: token ? `Bearer ${token}` : ''
     });
   }
 
   get<T>(endpoint: string): Observable<T> {
     return this.http
-      .get<ApiResponse<T> | T>(`${this.baseUrl}/${endpoint}`, {
+      .get<ApiResponse<T>>(`${this.baseUrl}/${endpoint}`, {
         headers: this.getAuthHeaders()
       })
-      .pipe(
-        map((res: any) => res.data ?? res) // 👈 si existe `data` devuelve eso, si no el objeto completo
-      );
+      .pipe(map(res => res.data));
   }
 
   post<T>(endpoint: string, body: any): Observable<T> {
@@ -45,7 +44,7 @@ export class ApiService {
       .put<ApiResponse<T>>(`${this.baseUrl}/${endpoint}`, body, {
         headers: this.getAuthHeaders()
       })
-      .pipe(map(res => res.data ?? (res as any)));
+      .pipe(map(res => res.data));
   }
 
   delete<T>(endpoint: string): Observable<T> {
@@ -53,6 +52,6 @@ export class ApiService {
       .delete<ApiResponse<T>>(`${this.baseUrl}/${endpoint}`, {
         headers: this.getAuthHeaders()
       })
-      .pipe(map(res => res.data ?? (res as any)));
+      .pipe(map(res => res.data));
   }
 }

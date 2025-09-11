@@ -1,12 +1,10 @@
-<header class="flex items-center justify-between px-6 py-4 bg-gray-800 border-b border-gray-700">
-  <div class="text-xl font-semibold text-cyan-400">
-    Panel de Control
-  </div>
+<div class="flex justify-between items-center bg-gray-800 text-white px-4 py-2 shadow">
+  <span class="font-bold text-lg">TechStore</span>
 
   <div class="flex items-center space-x-4">
-    <span class="text-gray-200 font-medium">{{ userName }}</span>
-    <button (click)="logout()" class="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700 transition">
+    <span>{{ userName }} ({{ userRole }})</span>
+    <button (click)="logout()" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-sm">
       Logout
     </button>
   </div>
-</header>
+</div>

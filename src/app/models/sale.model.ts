@@ -44,4 +44,5 @@ export interface MenuItem {
   icon: string;
   expanded?: boolean;
   children?: MenuItem[];
+  roles?: string[];   // 👈 opcional
 }
